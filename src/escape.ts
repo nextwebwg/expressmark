@@ -115,7 +115,9 @@ export function escapeText(value: string, context: TextContext = {}): string {
     if(char === "$" && mathDelimiter(dollars,i)) {
       const opens=i+1<value.length && !/\s/u.test(value[i+1]!);
       const closes=(i === 0 || !/\s/u.test(value[i-1]!)) && !/[0-9]/.test(value[i+1] ?? "");
-      if(opens && (mathEnd(dollars,i)>0 || context.next)) escapes.add(i);
+      // Native inline HTML writes text slots separately. A dollar in another
+      // slot can pair across their tags, so each slot protects its delimiters.
+      if(context.htmlText || opens && (mathEnd(dollars,i)>0 || context.next)) escapes.add(i);
       else if(closes && context.previous && !opener) escapes.add(i);
       if(opens) opener=true;
     }

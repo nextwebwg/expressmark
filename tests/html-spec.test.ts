@@ -101,6 +101,18 @@ describe("native picture content", () => {
 });
 
 describe("literal text in native inline wrappers", () => {
+  it.each([["$alpha", "$beta"], ["alpha$", "beta$"], ["$", "$"]])("keeps dollars literal across separate native code wrappers: %s and %s", (first, second) => {
+    const document: Document = {type:"document",version:1,syntax:"compatible",body:[{type:"paragraph",children:[
+      {type:"strong",children:[{type:"inlineCode",value:first}]},
+      {type:"strong",value:" and "},
+      {type:"strong",children:[{type:"inlineCode",value:second}]},
+    ]}]};
+    const read = parse(stringify(document));
+    expect(read.body).toEqual(document.body);
+    expect(renderHtml(read)).toBe(renderHtml(document));
+    expect(() => stringify(read)).not.toThrow();
+  });
+
   it.each(["data-*", "**literal**", "https://example.test/a_b?x=[1]&y=2", "&lt;script&gt; \\<code>"])("keeps code punctuation literal through HTML mark boundaries: %s", value => {
     const document: Document = {type:"document",version:1,syntax:"compatible",body:[{type:"paragraph",children:[
       {type:"strong",value:"Before "},{type:"strong",children:[{type:"inlineCode",value}]},{type:"strong",value:" after *the note*."},
