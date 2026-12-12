@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.1
+
+- Preserve literal dollar signs across native inline HTML wrappers, including
+  formatted code, so neighboring text does not become unintended math.
+
 ## 0.7.0
 
 - Read and write math: inline `$…$`, display math between `$$` lines or as
