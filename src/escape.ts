@@ -122,7 +122,9 @@ export function escapeText(value: string, context: TextContext = {}): string {
       if(opens) opener=true;
     }
     if(char === "[" || char === "<" && !context.htmlText) {
-      if(opensInlineSyntax(inlineState,i)) {
+      // A later inline node can complete an HTML tag or comment that this text
+      // slot cannot see, including across a soft break. Protect its opener.
+      if(char === "<" && context.next || opensInlineSyntax(inlineState,i)) {
         escapes.add(i);
         // Escaping an inner link must not expose an outer bracket as a new
         // link opener against the inner link's remaining destination.
