@@ -191,6 +191,16 @@ it("preserves literal text split across adjacent nodes without mutating the AST"
     }
   }
 });
+it.each(["compatible", "standard"] as const)("keeps HTML-shaped text split by a soft break literal in %s", syntax => {
+  for(const [first, second] of [["Before <widget option", "value> after"], ["Before <!--", "note --> after"]] as const) {
+    const document: Document={type:"document",version:1,syntax,body:[{type:"paragraph",children:[
+      {type:"text",value:first},{type:"softBreak"},{type:"text",value:second},
+    ]}]};
+    const original=structuredClone(document);
+    expect(semantic(parseDocument(stringifyDocument(document, {syntax}), {syntax})).body).toEqual(document.body);
+    expect(document).toEqual(original);
+  }
+});
 it("preserves ordinary document spacing, nested lists, tables, containers and tabs",()=> {
   for(const source of [
     "# Heading\n\nFirst paragraph.\n\nSecond paragraph.",

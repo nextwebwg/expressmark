@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.2
+
+- Keep HTML-shaped literal text intact when a soft break separates its opening
+  and closing characters.
+
 ## 0.7.1
 
 - Preserve literal dollar signs across native inline HTML wrappers, including
